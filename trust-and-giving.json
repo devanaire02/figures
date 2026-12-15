@@ -1,0 +1,26 @@
+{
+  "about": "Yearly U.S. trust income tax brackets and charitable gift limits. Amounts in U.S. dollars. Reviewed and updated each December.",
+  "updated": "2026-12-15",
+  "years": {
+    "2026": {
+      "trust": [[0, 0, 10], [3300, 330, 24], [11700, 2346, 35], [16000, 3851, 37]],
+      "gains15": 3300,
+      "gains20": 16250,
+      "joint37": 768700,
+      "qcd": 111000,
+      "qcdSplit": 55000,
+      "source": "IRS Rev. Proc. 2025-32 and Notice 2025-67",
+      "lastVerified": "2026-12-15"
+    },
+    "2027": {
+      "trust": [[0, 0, 10], [3400, 340, 24], [12100, 2428, 35], [16500, 3968, 37]],
+      "gains15": 3400,
+      "gains20": 16750,
+      "joint37": 793650,
+      "qcd": 114000,
+      "qcdSplit": 57000,
+      "source": "IRS Rev. Proc. 2026-35 and Notice 2026-66",
+      "lastVerified": "2026-12-15"
+    }
+  }
+}

@@ -6,6 +6,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | File | What it holds | Who updates it |
 |---|---|---|
 | [`figures.json`](https://devanaire02.github.io/figures/figures.json) | Federal estate, gift and GST figures, and the Illinois exemption, by year | A pull request each mid-December, for approval |
+| [`trust-and-giving.json`](https://devanaire02.github.io/figures/trust-and-giving.json) | Trust income tax brackets and charitable gift limits, by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -25,8 +26,26 @@ Per year, U.S. dollars, per person.
 Keep past years. Add a year once its figures are published (the IRS usually releases
 next year's inflation adjustments in October or November).
 
-Each mid-December a scheduled task checks the sources, adds or corrects the coming year,
-and opens a pull request here. Nothing in this file changes until the pull request is merged.
+Each mid-December a scheduled task checks the sources, adds or corrects the coming year in this
+file and in `trust-and-giving.json`, and opens one pull request here. Nothing in either file changes
+until the pull request is merged.
+
+## trust-and-giving.json
+
+Per year, U.S. dollars.
+
+| Field | What it is |
+|---|---|
+| `trust` | Federal income tax brackets for trusts and estates: over this amount, tax so far, rate on the next dollar |
+| `gains15` | Trust income where the 15% rate on long-term gains starts (the maximum zero rate amount) |
+| `gains20` | Trust income where the 20% rate on long-term gains starts (the maximum 15% rate amount) |
+| `joint37` | Where the 37% bracket starts for a married couple filing jointly |
+| `qcd` | Yearly limit on qualified charitable distributions from an IRA, per person |
+| `qcdSplit` | The one-time limit for one that goes to a charitable trust or gift annuity |
+| `source`, `lastVerified` | The same as above |
+
+The brackets, gains amounts and `joint37` come from the IRS's yearly inflation Revenue Procedure. The IRA limits
+come from the yearly Notice on retirement plan limits.
 
 ## states.json
 
@@ -71,6 +90,7 @@ waiting for a decision, what updated on its own, and what to check for every oth
 ## Checks
 
 ```bash
+python3 -m unittest tests/test_giving.py    # the trust brackets and charity limits
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
 ```
