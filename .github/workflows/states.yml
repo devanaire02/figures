@@ -1,0 +1,65 @@
+name: State tax figures
+
+on:
+  schedule:
+    - cron: '41 14 5 * *'        # the 5th of each month. January, April, July and October also open the review
+  push:
+    branches: [main]
+    paths: [figures.json]        # Connecticut follows the federal exemption
+  workflow_dispatch:
+    inputs:
+      review:
+        description: Quarterly review
+        type: choice
+        options: [none, preview, open]
+        default: none
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: states
+  cancel-in-progress: false
+
+jobs:
+  states:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test
+        run: python -W ignore -m unittest tests/test_states.py
+      - name: Check the states
+        run: python pipeline/states.py --review "$RUNNER_TEMP/review.md"
+      - name: Save
+        run: |
+          git config user.name "state-figures-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add states.json state-checks.json
+          git diff --cached --quiet || git commit -m "State figures checked $(date -u +%Y-%m-%d)"
+          git pull --rebase origin main
+          git push
+      - name: Quarterly review
+        env:
+          EVENT: ${{ github.event_name }}
+          WANT: ${{ inputs.review }}
+        run: |
+          case "$EVENT:$WANT:$(date -u +%m)" in
+            workflow_dispatch:preview:*) cat "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"; exit ;;
+            workflow_dispatch:open:*|schedule:*:01|schedule:*:04|schedule:*:07|schedule:*:10) ;;
+            *) echo "No review due."; exit ;;
+          esac
+          title="State tax review: $(date -u +'%B %Y')"
+          open=$(gh issue list --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue edit "$open" --body-file "$RUNNER_TEMP/review.md"
+          else
+            gh issue create --title "$title" --body-file "$RUNNER_TEMP/review.md" --assignee "$GITHUB_REPOSITORY_OWNER"
+          fi
