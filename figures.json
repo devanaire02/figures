@@ -1,12 +1,13 @@
 {
-  "about": "Yearly U.S. federal estate, gift and GST tax figures, plus the Illinois estate tax exemption. Amounts in U.S. dollars, per person. Reviewed and updated each December.",
-  "updated": "2026-12-15",
+  "about": "Yearly U.S. federal estate, gift and GST tax figures, plus the Illinois estate tax exemption and small-estate limit. Amounts in U.S. dollars, per person. Reviewed and updated each December.",
+  "updated": "2026-12-17",
   "years": {
     "2026": {
       "fedExemption": 15000000,
       "annualExclusion": 19000,
       "gstExemption": 15000000,
       "ilExemption": 4000000,
+      "ilSmallEstate": 150000,
       "source": "IRS Rev. Proc. 2025-32; IRS Form 706 instructions; IRC §2631(c); Illinois Attorney General",
       "lastVerified": "2026-12-14"
     },
@@ -15,6 +16,7 @@
       "annualExclusion": 20000,
       "gstExemption": 15480000,
       "ilExemption": 4000000,
+      "ilSmallEstate": 150000,
       "source": "IRS Rev. Proc. 2026-35; IRC §2631(c); Illinois Attorney General estate tax fact sheet",
       "lastVerified": "2026-12-15"
     }

@@ -5,7 +5,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 
 | File | What it holds | Who updates it |
 |---|---|---|
-| [`figures.json`](https://devanaire02.github.io/figures/figures.json) | Federal estate, gift and GST figures, and the Illinois exemption, by year | A pull request each mid-December, for approval |
+| [`figures.json`](https://devanaire02.github.io/figures/figures.json) | Federal estate, gift and GST figures, and the Illinois exemption and small-estate limit, by year | A pull request each mid-December, for approval |
 | [`trust-and-giving.json`](https://devanaire02.github.io/figures/trust-and-giving.json) | Trust income tax brackets and charitable gift limits, by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
@@ -20,6 +20,7 @@ Per year, U.S. dollars, per person.
 | `annualExclusion` | Annual gift tax exclusion, per recipient |
 | `gstExemption` | Generation-skipping transfer tax exemption |
 | `ilExemption` | Illinois estate tax exclusion amount |
+| `ilSmallEstate` | Illinois small-estate affidavit limit, before vehicles (755 ILCS 5/25-1). Changes only when the law does; check it each December |
 | `source` | Where the year's figures come from |
 | `lastVerified` | When they were last checked against the source (YYYY-MM-DD) |
 
