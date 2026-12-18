@@ -7,6 +7,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 |---|---|---|
 | [`figures.json`](https://devanaire02.github.io/figures/figures.json) | Federal estate, gift and GST figures, and the Illinois exemption and small-estate limit, by year | A pull request each mid-December, for approval |
 | [`trust-and-giving.json`](https://devanaire02.github.io/figures/trust-and-giving.json) | Trust income tax brackets and charitable gift limits, by year | The same December pull request |
+| [`limits.json`](https://devanaire02.github.io/figures/limits.json) | Yearly tax, retirement-plan, Medicare and Social Security figures, by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -28,8 +29,8 @@ Keep past years. Add a year once its figures are published (the IRS usually rele
 next year's inflation adjustments in October or November).
 
 Each mid-December a scheduled task checks the sources, adds or corrects the coming year in this
-file and in `trust-and-giving.json`, and opens one pull request here. Nothing in either file changes
-until the pull request is merged.
+file, in `trust-and-giving.json` and in `limits.json`, and opens one pull request here. Nothing in any of
+them changes until the pull request is merged. The task follows "The December update" below.
 
 ## trust-and-giving.json
 
@@ -47,6 +48,62 @@ Per year, U.S. dollars.
 
 The brackets, gains amounts and `joint37` come from the IRS's yearly inflation Revenue Procedure. The IRA limits
 come from the yearly Notice on retirement plan limits.
+
+## limits.json
+
+Used by [Limits & Levers](https://devanaire02.github.io/limits-and-levers/). Per year, U.S. dollars unless marked as a
+rate (a decimal). `MFJ` is married filing jointly, `S` single. `null` means not yet published: the page shows a dash.
+A page ignores any year whose fields don't match the others, so every year keeps exactly the same fields.
+
+| Field | What it is | Source |
+|---|---|---|
+| `docs.rp`, `docs.notice`, `docs.hsa` | Numbers of the three IRS documents below, e.g. `2026-35`. The page cites them | — |
+| `MFJ.br`, `S.br` | Taxable income where the 12%, 22%, 24%, 32%, 35% and 37% brackets start | Rev. Proc. (`docs.rp`) |
+| `MFJ.std`, `S.std` | Standard deduction | Rev. Proc. |
+| `MFJ.add`, `S.add` | Added to it at 65 or older (or blind), per person | Rev. Proc. |
+| `MFJ.cg0`, `S.cg0` / `cg15` | Taxable income where the 0% and 15% long-term gains rates end | Rev. Proc. |
+| `senior.amt`, `senior.phase`, `senior.thr` | Senior deduction per person 65 or older, the rate it phases out at, and where the phase-out starts | P.L. 119-21 (not indexed; 2025 to 2028 only) |
+| `k401` | 401(k), 403(b) and 457 deferral limit | Notice (`docs.notice`) |
+| `catch50`, `catch6063` | Catch-up at 50 or older, and the larger one at 60 to 63 | Notice |
+| `rothCatchWage` | Last year's FICA wages above which catch-ups must go to Roth | Notice |
+| `dc`, `db`, `comp`, `hce` | §415(c) limit on all additions to a plan, §415(b) pension limit, §401(a)(17) pay limit, highly compensated threshold | Notice |
+| `simple`, `simpleCatch`, `simple6063` | SIMPLE IRA limit and its catch-ups | Notice |
+| `ira`, `iraCatch` | IRA limit and catch-up at 50 or older | Notice |
+| `iraDed.S`, `iraDed.MFJ`, `iraDed.sp` | Ranges where the IRA deduction phases out: single and covered by a plan; married and covered; married, not covered, spouse covered | Notice |
+| `rothIra.S`, `rothIra.MFJ` | Ranges where Roth IRA contributions phase out | Notice |
+| `qcd`, `qcdSplit`, `qlac` | QCD limit per person, the one-time limit for a charitable trust or gift annuity, and the QLAC premium limit | Notice |
+| `hsa.self`, `hsa.fam`, `hsa.catch` | HSA limits; the catch-up at 55 is set in law | Rev. Proc. (`docs.hsa`) |
+| `fsa` | Health FSA salary reduction limit | Rev. Proc. (`docs.rp`) |
+| `med.partB`, `med.partBDed`, `med.partADed` | Standard monthly Part B premium, Part B deductible, Part A hospital deductible | CMS Medicare Parts A & B premiums and deductibles fact sheet |
+| `med.partDOOP` | Part D yearly out-of-pocket cap | CMS Part D announcement for the year |
+| `med.magiYear` | Tax year whose income sets the year's Medicare surcharges (the year minus two) | — |
+| `med.th.S`, `med.th.MFJ` | Income where each of the five surcharge steps starts | CMS fact sheet |
+| `med.B`, `med.D` | Monthly surcharge added at each step, Part B and Part D (the first is 0) | CMS fact sheet |
+| `ss.cola`, `ss.wageBase` | Cost-of-living adjustment (rate) and the wage base | SSA COLA fact sheet |
+| `ss.earnUnder`, `ss.earnFRA` | Earnings test: the yearly limit before full retirement age, and in the year it's reached | SSA COLA fact sheet |
+| `ss.maxFRA` | Largest monthly benefit at full retirement age | SSA COLA fact sheet |
+| `gift.annual`, `gift.exemption`, `gift.gst`, `gift.il` | Annual gift exclusion, federal estate and gift exemption, GST exemption, Illinois estate exemption | Rev. Proc.; IRC §2631(c); 35 ILCS 405 |
+| `giving.nonItem`, `giving.floor` | Cash gifts deductible without itemizing, and the share of income itemized gifts must pass | P.L. 119-21 (not indexed) |
+
+Check: `python3 -m unittest tests/test_limits.py`. `python3 tests/test_limits.py` also lists every figure that moved
+more than 10% from the year before, to confirm against its source.
+
+## The December update
+
+Each mid-December, for next year (NEXT), re-checking this year (THIS):
+
+1. `figures.json`: the fields in its table above.
+2. `trust-and-giving.json`: the fields in its table above.
+3. `limits.json`: the fields in its table above. Copy `years[THIS]` as the start of `years[NEXT]`, then replace every figure
+   that the sources index or change. Figures set in law and not indexed (`senior`, `giving`, `hsa.catch`) stay the same unless
+   the law changed. Set `med.magiYear` to NEXT − 2 and `docs` to the documents used.
+   From 2029 the senior deduction ends under current law: stop and say so rather than editing it, since the page needs
+   a change for that.
+
+Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov), reading PDFs as text. If a figure isn't published yet,
+use `null` in `limits.json` (the page shows a dash) and say so in the pull request; in `figures.json` and
+`trust-and-giving.json` a missing figure means waiting and running the task again later. Run every check, list each
+change over 10% with its reason, and open one pull request. Nothing is published until it's merged.
 
 ## states.json
 
@@ -92,6 +149,7 @@ waiting for a decision, what updated on its own, and what to check for every oth
 
 ```bash
 python3 -m unittest tests/test_giving.py    # the trust brackets and charity limits
+python3 -m unittest tests/test_limits.py    # the Limits & Levers figures
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
 ```

@@ -1,0 +1,196 @@
+{
+ "about": "Yearly U.S. tax, retirement, Medicare and Social Security figures for Limits & Levers, by tax year. Amounts in U.S. dollars; rates as decimals. null means not yet published.",
+ "updated": "2026-12-17",
+ "years": {
+  "2026": {
+   "source": "IRS Rev. Proc. 2025-32, Notice 2025-67, Rev. Proc. 2025-19; CMS 2026 Medicare Parts A & B fact sheet; SSA 2026 COLA fact sheet; P.L. 119-21",
+   "lastVerified": "2026-12-17",
+   "docs": {
+    "rp": "2025-32",
+    "notice": "2025-67",
+    "hsa": "2025-19"
+   },
+   "MFJ": {
+    "br": [24800, 100800, 211400, 403550, 512450, 768700],
+    "std": 32200,
+    "add": 1650,
+    "cg0": 98900,
+    "cg15": 613700
+   },
+   "S": {
+    "br": [12400, 50400, 105700, 201775, 256225, 640600],
+    "std": 16100,
+    "add": 2050,
+    "cg0": 49450,
+    "cg15": 545500
+   },
+   "senior": {
+    "amt": 6000,
+    "phase": 0.06,
+    "thr": {
+     "MFJ": 150000,
+     "S": 75000
+    }
+   },
+   "k401": 24500,
+   "catch50": 8000,
+   "catch6063": 11250,
+   "rothCatchWage": 150000,
+   "dc": 72000,
+   "db": 290000,
+   "comp": 360000,
+   "hce": 160000,
+   "simple": 17000,
+   "simpleCatch": 4000,
+   "simple6063": 5250,
+   "ira": 7500,
+   "iraCatch": 1100,
+   "iraDed": {
+    "S": [81000, 91000],
+    "MFJ": [129000, 149000],
+    "sp": [242000, 252000]
+   },
+   "rothIra": {
+    "S": [153000, 168000],
+    "MFJ": [242000, 252000]
+   },
+   "qcd": 111000,
+   "qcdSplit": 55000,
+   "qlac": 210000,
+   "hsa": {
+    "self": 4400,
+    "fam": 8750,
+    "catch": 1000
+   },
+   "fsa": 3400,
+   "med": {
+    "partB": 202.9,
+    "partBDed": 283,
+    "partADed": 1736,
+    "partDOOP": 2100,
+    "magiYear": 2024,
+    "th": {
+     "S": [109000, 137000, 171000, 205000, 500000],
+     "MFJ": [218000, 274000, 342000, 410000, 750000]
+    },
+    "B": [0, 81.2, 202.9, 324.6, 446.3, 487],
+    "D": [0, 14.5, 37.5, 60.4, 83.3, 91]
+   },
+   "ss": {
+    "cola": 0.028,
+    "wageBase": 184500,
+    "earnUnder": 24480,
+    "earnFRA": 65160,
+    "maxFRA": 4152
+   },
+   "gift": {
+    "annual": 19000,
+    "exemption": 15000000,
+    "gst": 15000000,
+    "il": 4000000
+   },
+   "giving": {
+    "nonItem": {
+     "MFJ": 2000,
+     "S": 1000
+    },
+    "floor": 0.005
+   }
+  },
+  "2027": {
+   "source": "IRS Rev. Proc. 2026-35, Notice 2026-66, Rev. Proc. 2026-24; CMS 2027 Medicare fact sheet; SSA 2027 COLA fact sheet; P.L. 119-21",
+   "lastVerified": "2026-12-17",
+   "docs": {
+    "rp": "2026-35",
+    "notice": "2026-66",
+    "hsa": "2026-24"
+   },
+   "MFJ": {
+    "br": [25600, 104050, 218250, 416650, 529100, 793650],
+    "std": 33200,
+    "add": 1700,
+    "cg0": 102100,
+    "cg15": 633600
+   },
+   "S": {
+    "br": [12800, 52025, 109125, 208325, 264550, 661375],
+    "std": 16600,
+    "add": 2100,
+    "cg0": 51050,
+    "cg15": 563200
+   },
+   "senior": {
+    "amt": 6000,
+    "phase": 0.06,
+    "thr": {
+     "MFJ": 150000,
+     "S": 75000
+    }
+   },
+   "k401": 25500,
+   "catch50": 8500,
+   "catch6063": 11750,
+   "rothCatchWage": 155000,
+   "dc": 75000,
+   "db": 300000,
+   "comp": 375000,
+   "hce": 170000,
+   "simple": 17500,
+   "simpleCatch": 4000,
+   "simple6063": 5250,
+   "ira": 7500,
+   "iraCatch": 1100,
+   "iraDed": {
+    "S": [83000, 93000],
+    "MFJ": [133000, 153000],
+    "sp": [250000, 260000]
+   },
+   "rothIra": {
+    "S": [158000, 173000],
+    "MFJ": [250000, 260000]
+   },
+   "qcd": 114000,
+   "qcdSplit": 57000,
+   "qlac": 220000,
+   "hsa": {
+    "self": 4500,
+    "fam": 9000,
+    "catch": 1000
+   },
+   "fsa": null,
+   "med": {
+    "partB": 209.4,
+    "partBDed": 292,
+    "partADed": 1776,
+    "partDOOP": 2400,
+    "magiYear": 2025,
+    "th": {
+     "S": [112000, 141000, 177000, 212000, 500000],
+     "MFJ": [224000, 282000, 354000, 424000, 750000]
+    },
+    "B": [0, 83.7, 209.4, 335, 460.6, 502.4],
+    "D": [0, 15.4, 39.7, 64, 88.3, 96.4]
+   },
+   "ss": {
+    "cola": 0.036,
+    "wageBase": 192300,
+    "earnUnder": 25560,
+    "earnFRA": 67920,
+    "maxFRA": null
+   },
+   "gift": {
+    "annual": 20000,
+    "exemption": 15480000,
+    "gst": 15480000,
+    "il": 4000000
+   },
+   "giving": {
+    "nonItem": {
+     "MFJ": 2000,
+     "S": 1000
+    },
+    "floor": 0.005
+   }
+  }
+ }
+}
