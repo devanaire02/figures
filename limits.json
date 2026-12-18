@@ -1,6 +1,6 @@
 {
  "about": "Yearly U.S. tax, retirement, Medicare and Social Security figures for Limits & Levers, by tax year. Amounts in U.S. dollars; rates as decimals. null means not yet published.",
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "years": {
   "2026": {
    "source": "IRS Rev. Proc. 2025-32, Notice 2025-67, Rev. Proc. 2025-19; CMS 2026 Medicare Parts A & B fact sheet; SSA 2026 COLA fact sheet; P.L. 119-21",
@@ -157,7 +157,7 @@
     "fam": 9000,
     "catch": 1000
    },
-   "fsa": null,
+   "fsa": 3500,
    "med": {
     "partB": 209.4,
     "partBDed": 292,
