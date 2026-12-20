@@ -1,0 +1,183 @@
+{
+  "about": "State income tax on retirement income (IRA, 401(k) and pension withdrawals), by tax year, for the states the pages compare with Illinois. Brackets are [up to, rate]; the last row's top is null (no top). Amounts in U.S. dollars; rates as decimals. Illinois taxes no retirement income, so it has no table.",
+  "updated": "2026-12-20",
+  "years": {
+    "2026": {
+      "source": "California Franchise Tax Board 2026 tax rate schedules and 2025 Form 540 booklet; New York Department of Taxation and Finance 2026 Form IT-201-I",
+      "lastVerified": "2026-12-20",
+      "CA": {
+        "stdYear": 2025,
+        "source": "FTB 2026 California Tax Rate Schedules (Schedules X and Y), ftb.ca.gov/forms/2026/2026-540-tax-rate-schedules.pdf; standard deduction from the FTB 2025 Form 540 booklet, because the 2026 amount is not published yet. Credits are ignored.",
+        "mfj": [
+          [
+            22912,
+            0.01
+          ],
+          [
+            54314,
+            0.02
+          ],
+          [
+            85722,
+            0.04
+          ],
+          [
+            118996,
+            0.06
+          ],
+          [
+            150394,
+            0.08
+          ],
+          [
+            768218,
+            0.093
+          ],
+          [
+            921854,
+            0.103
+          ],
+          [
+            1536426,
+            0.113
+          ],
+          [
+            null,
+            0.123
+          ]
+        ],
+        "single": [
+          [
+            11456,
+            0.01
+          ],
+          [
+            27157,
+            0.02
+          ],
+          [
+            42861,
+            0.04
+          ],
+          [
+            59498,
+            0.06
+          ],
+          [
+            75197,
+            0.08
+          ],
+          [
+            384109,
+            0.093
+          ],
+          [
+            460927,
+            0.103
+          ],
+          [
+            768213,
+            0.113
+          ],
+          [
+            null,
+            0.123
+          ]
+        ],
+        "std": {
+          "mfj": 11412,
+          "single": 5706
+        },
+        "surcharge": {
+          "over": 1000000,
+          "rate": 0.01
+        }
+      },
+      "NY": {
+        "source": "NY Department of Taxation and Finance, 2026 Form IT-201-I (tax rate schedule, standard deduction table, pension and annuity exclusion). Simplification: the New York supplemental (recapture) tax, which starts at $107,650 of adjusted gross income, is omitted, so figures above that are estimates that run low by a few percent.",
+        "mfj": [
+          [
+            17150,
+            0.039
+          ],
+          [
+            23600,
+            0.044
+          ],
+          [
+            27900,
+            0.0515
+          ],
+          [
+            161550,
+            0.054
+          ],
+          [
+            323200,
+            0.059
+          ],
+          [
+            2155350,
+            0.0685
+          ],
+          [
+            5000000,
+            0.0965
+          ],
+          [
+            25000000,
+            0.103
+          ],
+          [
+            null,
+            0.109
+          ]
+        ],
+        "single": [
+          [
+            8500,
+            0.039
+          ],
+          [
+            11700,
+            0.044
+          ],
+          [
+            13900,
+            0.0515
+          ],
+          [
+            80650,
+            0.054
+          ],
+          [
+            215400,
+            0.059
+          ],
+          [
+            1077550,
+            0.0685
+          ],
+          [
+            5000000,
+            0.0965
+          ],
+          [
+            25000000,
+            0.103
+          ],
+          [
+            null,
+            0.109
+          ]
+        ],
+        "std": {
+          "mfj": 16050,
+          "single": 8000
+        },
+        "pensionExclusion": 20000,
+        "exclusionAge": 59.5
+      }
+    }
+  }
+}

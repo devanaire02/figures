@@ -10,6 +10,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | [`limits.json`](https://devanaire02.github.io/figures/limits.json) | Yearly tax, retirement-plan, Medicare and Social Security figures, by year | The same December pull request |
 | [`strategy-limits.json`](https://devanaire02.github.io/figures/strategy-limits.json) | Limits behind tax strategies: qualified small business stock caps, Opportunity Zone step-ups, by year | The same December pull request |
 | [`business.json`](https://devanaire02.github.io/figures/business.json) | Business-owner figures: the 20% pass-through deduction, NIIT and Additional Medicare thresholds, Illinois entity rates, small-employer SIMPLE IRA limits, SALT cap, top state rates, by year | The same December pull request |
+| [`state-income.json`](https://devanaire02.github.io/figures/state-income.json) | State income tax brackets on retirement income for California and New York (Illinois taxes none), by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -124,6 +125,23 @@ don't match the built-in copy, so every year keeps exactly the same fields.
 | `ref.CA`, `ref.NY` | Top state income tax rates, shown as reference lines only | State tax agencies |
 | `source`, `lastVerified` | Where the year's figures come from, and when they were last checked | — |
 
+## state-income.json
+
+Used by [From Saving to Spending](https://devanaire02.github.io/saving-to-spending/). Per tax year. Brackets are
+`[up to, rate]`, and the last row's top is `null` (no top). `mfj` is married filing jointly, `single` single. U.S. dollars;
+rates as decimals. A page ignores any year whose fields don't match the built-in copy, so every year keeps the same fields.
+`states.json` is separate and unchanged: it holds estate and inheritance taxes and top rates, not brackets.
+
+| Field | What it is | Source |
+|---|---|---|
+| `CA.mfj`, `CA.single` | California tax rate schedules (Y and X) | FTB tax rate schedules, ftb.ca.gov (published each fall for the coming year) |
+| `CA.std`, `CA.stdYear` | California standard deduction, and the year it is from (the prior year until the FTB publishes the new one) | FTB Form 540 booklet |
+| `CA.surcharge` | The 1% Mental Health Services Tax on taxable income over $1,000,000. Set in law | Cal. Rev. & Tax. Code §17043 |
+| `NY.mfj`, `NY.single` | New York tax rate schedule | NY Form IT-201-I, tax.ny.gov |
+| `NY.std` | New York standard deduction | NY Form IT-201-I |
+| `NY.pensionExclusion`, `NY.exclusionAge` | Pension and annuity income exclusion per person, and the age it starts. Set in law | NY Form IT-201-I |
+| `source`, `lastVerified` | Where the year's figures come from, and when they were last checked | — |
+
 ## The December update
 
 Each mid-December, for next year (NEXT), re-checking this year (THIS):
@@ -151,7 +169,17 @@ Each mid-December, for next year (NEXT), re-checking this year (THIS):
      (the same Notice as `limits.json`).
    Set `source` and `lastVerified` for the new year.
 
-Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov), reading PDFs as text. If a figure isn't published yet,
+6. `state-income.json`: copy `years[THIS]` as the start of `years[NEXT]`, then re-check against each state's own site:
+   - `CA.mfj`, `CA.single`: the FTB tax rate schedules for NEXT (ftb.ca.gov/forms/NEXT/NEXT-540-tax-rate-schedules.pdf).
+   - `CA.std`: the FTB Form 540 booklet for NEXT once it is out; until then keep the latest published amount and set
+     `CA.stdYear` to its year. Also update `CA.std` in `years[THIS]` and set its `stdYear` to THIS once THIS's booklet is out.
+   - `CA.surcharge`: set in law; change only if the law changed.
+   - `NY.mfj`, `NY.single`, `NY.std`: Form IT-201-I for NEXT (tax.ny.gov). If NEXT's form isn't out by mid-December, keep
+     only THIS and say so in the pull request; the page uses the latest year on file.
+   - `NY.pensionExclusion`, `NY.exclusionAge`: set in law; change only if the law changed.
+   Set `source` and `lastVerified` for the new year, and run `tests/test_state_income.py`.
+
+Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov, ftb.ca.gov, tax.ny.gov), reading PDFs as text. If a figure isn't published yet,
 use `null` in `limits.json` (the page shows a dash) and say so in the pull request; in `figures.json` and
 `trust-and-giving.json` a missing figure means waiting and running the task again later. Run every check, list each
 change over 10% with its reason, and open one pull request. Nothing is published until it's merged.
@@ -202,6 +230,7 @@ waiting for a decision, what updated on its own, and what to check for every oth
 python3 -m unittest tests/test_giving.py    # the trust brackets and charity limits
 python3 -m unittest tests/test_limits.py    # the Limits & Levers figures
 python3 -m unittest tests/test_strategy.py  # the strategy limits
+python3 -m unittest tests/test_state_income.py  # the California and New York brackets
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
 ```
