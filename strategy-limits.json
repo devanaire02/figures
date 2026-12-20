@@ -1,0 +1,18 @@
+{
+  "about": "Yearly limits behind tax strategies (qualified small business stock, Opportunity Zones), by tax year. Amounts in U.S. dollars; rates as decimals.",
+  "updated": "2026-12-20",
+  "years": {
+    "2026": {
+      "source": "IRC §1202 as amended by P.L. 119-21 §70431; IRC §1400Z-2 as amended by P.L. 119-21 §70421",
+      "lastVerified": "2026-12-19",
+      "qsbs": { "cap": 15000000, "capOld": 10000000, "assets": 75000000, "assetsOld": 50000000 },
+      "oz": { "step5": 0.10, "step5Rural": 0.30 }
+    },
+    "2027": {
+      "source": "IRS Rev. Proc. 2026-35 §3.42 (QSBS cap and gross-assets test); IRC §1400Z-2; Notice 2026-67",
+      "lastVerified": "2026-12-19",
+      "qsbs": { "cap": 15480000, "capOld": 10000000, "assets": 77390000, "assetsOld": 50000000 },
+      "oz": { "step5": 0.10, "step5Rural": 0.30 }
+    }
+  }
+}

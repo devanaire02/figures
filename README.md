@@ -8,6 +8,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | [`figures.json`](https://devanaire02.github.io/figures/figures.json) | Federal estate, gift and GST figures, and the Illinois exemption and small-estate limit, by year | A pull request each mid-December, for approval |
 | [`trust-and-giving.json`](https://devanaire02.github.io/figures/trust-and-giving.json) | Trust income tax brackets and charitable gift limits, by year | The same December pull request |
 | [`limits.json`](https://devanaire02.github.io/figures/limits.json) | Yearly tax, retirement-plan, Medicare and Social Security figures, by year | The same December pull request |
+| [`strategy-limits.json`](https://devanaire02.github.io/figures/strategy-limits.json) | Limits behind tax strategies: qualified small business stock caps, Opportunity Zone step-ups, by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -88,6 +89,20 @@ A page ignores any year whose fields don't match the others, so every year keeps
 Check: `python3 -m unittest tests/test_limits.py`. `python3 tests/test_limits.py` also lists every figure that moved
 more than 10% from the year before, to confirm against its source.
 
+## strategy-limits.json
+
+Used by [Every gain has an ending](https://devanaire02.github.io/every-gain/). Limits behind tax strategies, per year.
+U.S. dollars unless marked as a rate (a decimal). A page ignores any year whose fields don't match the others.
+
+| Field | What it is | Source |
+|---|---|---|
+| `qsbs.cap` | Per-issuer cap on excluded gain for qualified small business stock issued after July 4, 2025 (or ten times basis, if larger). Indexed from 2027 | IRC §1202(b)(4); the yearly Rev. Proc. |
+| `qsbs.capOld` | The $10M cap for stock issued on or before July 4, 2025. Not indexed | IRC §1202(b)(1) |
+| `qsbs.assets` | Gross-assets test for stock issued after July 4, 2025. Indexed from 2027 | IRC §1202(d)(1); the yearly Rev. Proc. |
+| `qsbs.assetsOld` | The $50M test for older stock. Not indexed | IRC §1202(d)(1) |
+| `oz.step5`, `oz.step5Rural` | Share of a deferred gain excused after five years in a qualified Opportunity Fund (rural funds get more) | IRC §1400Z-2(b)(2)(B), as amended by P.L. 119-21 |
+| `source`, `lastVerified` | Where the year's figures come from, and when they were last checked | — |
+
 ## The December update
 
 Each mid-December, for next year (NEXT), re-checking this year (THIS):
@@ -99,6 +114,8 @@ Each mid-December, for next year (NEXT), re-checking this year (THIS):
    the law changed. Set `med.magiYear` to NEXT − 2 and `docs` to the documents used.
    From 2029 the senior deduction ends under current law: stop and say so rather than editing it, since the page needs
    a change for that.
+4. `strategy-limits.json`: copy `years[THIS]` as the start of `years[NEXT]`, then set `qsbs.cap` and `qsbs.assets` from the
+   Rev. Proc.'s §1202 section. `capOld`, `assetsOld` and `oz` are set in law: change them only if the law changed.
 
 Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov), reading PDFs as text. If a figure isn't published yet,
 use `null` in `limits.json` (the page shows a dash) and say so in the pull request; in `figures.json` and
@@ -150,6 +167,7 @@ waiting for a decision, what updated on its own, and what to check for every oth
 ```bash
 python3 -m unittest tests/test_giving.py    # the trust brackets and charity limits
 python3 -m unittest tests/test_limits.py    # the Limits & Levers figures
+python3 -m unittest tests/test_strategy.py  # the strategy limits
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
 ```
