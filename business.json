@@ -1,0 +1,102 @@
+{
+ "about": "Yearly business-owner tax figures for From Profit to Proceeds, by tax year: the 20% pass-through deduction, NIIT and Additional Medicare thresholds, Illinois entity rates, SIMPLE IRA limits for small employers, the SALT cap, and top state rates for reference. Amounts in U.S. dollars; rates as decimals.",
+ "updated": "2026-12-20",
+ "years": {
+  "2026": {
+   "source": "IRS Rev. Proc. 2025-32 §.26; P.L. 119-21; 35 ILCS 5/201; Notice 2025-67",
+   "lastVerified": "2026-12-20",
+   "qbi": {
+    "mfj": {
+     "start": 403500,
+     "width": 150000
+    },
+    "single": {
+     "start": 201750,
+     "width": 75000
+    },
+    "mfs": {
+     "start": 201775,
+     "width": 75000
+    },
+    "minDed": 400,
+    "minQbi": 1000
+   },
+   "niit": {
+    "mfj": 250000,
+    "single": 200000
+   },
+   "addlMedicare": {
+    "mfj": 250000,
+    "single": 200000
+   },
+   "il": {
+    "ind": 0.0495,
+    "repl": 0.015,
+    "corp": 0.07,
+    "corpRepl": 0.025
+   },
+   "fedCorp": 0.21,
+   "simpleSmall": {
+    "deferral": 18100,
+    "catch50": 3850,
+    "catch6063": 5250
+   },
+   "salt": {
+    "cap": 40400,
+    "phaseStart": 505000
+   },
+   "ref": {
+    "CA": 0.133,
+    "NY": 0.109
+   }
+  },
+  "2027": {
+   "source": "IRS Rev. Proc. 2026-35 §3.28; P.L. 119-21; Notice 2026-66",
+   "lastVerified": "2026-12-20",
+   "qbi": {
+    "mfj": {
+     "start": 416600,
+     "width": 150000
+    },
+    "single": {
+     "start": 208300,
+     "width": 75000
+    },
+    "mfs": {
+     "start": 208325,
+     "width": 75000
+    },
+    "minDed": 415,
+    "minQbi": 1030
+   },
+   "niit": {
+    "mfj": 250000,
+    "single": 200000
+   },
+   "addlMedicare": {
+    "mfj": 250000,
+    "single": 200000
+   },
+   "il": {
+    "ind": 0.0495,
+    "repl": 0.015,
+    "corp": 0.07,
+    "corpRepl": 0.025
+   },
+   "fedCorp": 0.21,
+   "simpleSmall": {
+    "deferral": 19100,
+    "catch50": 3850,
+    "catch6063": 5250
+   },
+   "salt": {
+    "cap": 40804,
+    "phaseStart": 510050
+   },
+   "ref": {
+    "CA": 0.133,
+    "NY": 0.109
+   }
+  }
+ }
+}

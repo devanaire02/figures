@@ -9,6 +9,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | [`trust-and-giving.json`](https://devanaire02.github.io/figures/trust-and-giving.json) | Trust income tax brackets and charitable gift limits, by year | The same December pull request |
 | [`limits.json`](https://devanaire02.github.io/figures/limits.json) | Yearly tax, retirement-plan, Medicare and Social Security figures, by year | The same December pull request |
 | [`strategy-limits.json`](https://devanaire02.github.io/figures/strategy-limits.json) | Limits behind tax strategies: qualified small business stock caps, Opportunity Zone step-ups, by year | The same December pull request |
+| [`business.json`](https://devanaire02.github.io/figures/business.json) | Business-owner figures: the 20% pass-through deduction, NIIT and Additional Medicare thresholds, Illinois entity rates, small-employer SIMPLE IRA limits, SALT cap, top state rates, by year | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -103,6 +104,26 @@ U.S. dollars unless marked as a rate (a decimal). A page ignores any year whose 
 | `oz.step5`, `oz.step5Rural` | Share of a deferred gain excused after five years in a qualified Opportunity Fund (rural funds get more) | IRC §1400Z-2(b)(2)(B), as amended by P.L. 119-21 |
 | `source`, `lastVerified` | Where the year's figures come from, and when they were last checked | — |
 
+## business.json
+
+Used by From Profit to Proceeds (not published yet). Per year, U.S. dollars unless marked as a rate (a decimal).
+`mfj` is married filing jointly, `single` single, `mfs` married filing separately. A page ignores any year whose fields
+don't match the built-in copy, so every year keeps exactly the same fields.
+
+| Field | What it is | Source |
+|---|---|---|
+| `qbi.mfj`, `qbi.single`, `qbi.mfs` | Where the 20% pass-through deduction (§199A) starts to phase in (`start`) and how wide the phase-in range is (`width`) | Rev. Proc. (the §199A threshold section) |
+| `qbi.minDed`, `qbi.minQbi` | Minimum deduction and the qualified business income it needs | IRC §199A(i), as amended by P.L. 119-21; Rev. Proc. |
+| `niit.mfj`, `niit.single` | Income where the 3.8% net investment income tax applies. Set in law, not indexed | IRC §1411 |
+| `addlMedicare.mfj`, `addlMedicare.single` | Wages and self-employment income above which the 0.9% Additional Medicare Tax applies. Set in law, not indexed | IRC §3101(b)(2) |
+| `il.ind`, `il.repl` | Illinois individual income tax rate, and the personal property replacement tax on partnerships and S corporations | 35 ILCS 5/201 |
+| `il.corp`, `il.corpRepl` | Illinois C corporation income tax rate and its replacement tax | 35 ILCS 5/201 |
+| `fedCorp` | Federal C corporation rate | IRC §11 |
+| `simpleSmall.deferral`, `.catch50`, `.catch6063` | SIMPLE IRA limit for a small employer (the higher limit), with the catch-up at 50 and the larger one at 60 to 63 | IRS Notice on retirement plan limits |
+| `salt.cap`, `salt.phaseStart` | State and local tax deduction cap, and the income where it starts to phase down | P.L. 119-21 (indexed 1% a year through 2029) |
+| `ref.CA`, `ref.NY` | Top state income tax rates, shown as reference lines only | State tax agencies |
+| `source`, `lastVerified` | Where the year's figures come from, and when they were last checked | — |
+
 ## The December update
 
 Each mid-December, for next year (NEXT), re-checking this year (THIS):
@@ -116,6 +137,19 @@ Each mid-December, for next year (NEXT), re-checking this year (THIS):
    a change for that.
 4. `strategy-limits.json`: copy `years[THIS]` as the start of `years[NEXT]`, then set `qsbs.cap` and `qsbs.assets` from the
    Rev. Proc.'s §1202 section. `capOld`, `assetsOld` and `oz` are set in law: change them only if the law changed.
+5. `business.json`: copy `years[THIS]` as the start of `years[NEXT]`, then re-check against primary sources:
+   - `qbi`: the §199A threshold and phase-in range, and the minimum deduction and minimum qualified business income, in the
+     yearly Rev. Proc. (irs.gov).
+   - `salt`: the cap and the phase-down threshold under P.L. 119-21 (they rise 1% a year through 2029; from 2030 the cap
+     returns to $10,000 under current law: stop and say so rather than editing it).
+   - `niit` and `addlMedicare`: set in statute and not indexed. Confirm they are unchanged ($250,000 joint, $200,000 single).
+   - `il`: the Illinois rates in 35 ILCS 5/201 (individual 4.95%, replacement 1.5%, corporate 7% plus 2.5% replacement),
+     on ilga.gov. Change only if the law changed.
+   - `fedCorp`: 21% under IRC §11. Change only if the law changed.
+   - `ref.CA` and `ref.NY`: the top rates, from each state's tax agency. These are reference lines only.
+   - `simpleSmall`: the small-employer SIMPLE IRA limit and catch-ups in the IRS Notice on retirement plan limits
+     (the same Notice as `limits.json`).
+   Set `source` and `lastVerified` for the new year.
 
 Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov), reading PDFs as text. If a figure isn't published yet,
 use `null` in `limits.json` (the page shows a dash) and say so in the pull request; in `figures.json` and
