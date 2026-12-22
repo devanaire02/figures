@@ -44,6 +44,9 @@ class Protection(unittest.TestCase):
     def test_known_federal_caps(self):
         self.assertEqual(DATA['cap'][0]['from'], '2013-04-01')
         self.assertEqual(on(DATA['cap'], '2015-06-01')['amount'], 1245475)
+        self.assertEqual(on(DATA['cap'], '2017-06-01')['amount'], 1283025)
+        self.assertEqual(on(DATA['cap'], '2020-06-01')['amount'], 1362800)
+        self.assertEqual(on(DATA['cap'], '2023-06-01')['amount'], 1512350)
         now = on(DATA['cap'], '2026-12-22')
         self.assertEqual((now['amount'], now['until']), (1711975, '2028-03-31'))
 

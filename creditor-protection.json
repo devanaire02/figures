@@ -1,5 +1,5 @@
 {
-  "about": "Creditor protection amounts that change on a set date: the federal bankruptcy cap on IRA contributions and their earnings (rollovers from employer plans do not count toward it), and state indexed exemption limits. Each period applies from \"from\" through \"until\". Amounts in U.S. dollars.",
+  "about": "Creditor protection amounts that change on a set date: the federal bankruptcy cap on IRA and Roth IRA money (rollovers under the tax code sections that 11 U.S.C. §522(n) lists, such as from a 401(k) or a 403(b), and their earnings do not count toward it; a governmental 457(b) rollover is not on that list), and state indexed exemption limits. Each period applies from \"from\" through \"until\". Amounts in U.S. dollars.",
   "updated": "2026-12-22",
   "cap": [
     {"amount": 1245475, "from": "2013-04-01", "until": "2016-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 78 FR 12089 (Feb. 21, 2013)", "lastVerified": "2026-12-22"},

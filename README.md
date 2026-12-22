@@ -11,7 +11,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | [`strategy-limits.json`](https://devanaire02.github.io/figures/strategy-limits.json) | Limits behind tax strategies: qualified small business stock caps, Opportunity Zone step-ups, by year | The same December pull request |
 | [`business.json`](https://devanaire02.github.io/figures/business.json) | Business-owner figures: the 20% pass-through deduction, NIIT and Additional Medicare thresholds, Illinois entity rates, small-employer SIMPLE IRA limits, SALT cap, top state rates, by year | The same December pull request |
 | [`state-income.json`](https://devanaire02.github.io/figures/state-income.json) | State income tax brackets on retirement income for California and New York (Illinois taxes none), by year | The same December pull request |
-| [`creditor-protection.json`](https://devanaire02.github.io/figures/creditor-protection.json) | The federal bankruptcy cap on IRA contributions and Minnesota's indexed exemption, by period | The same December pull request |
+| [`creditor-protection.json`](https://devanaire02.github.io/figures/creditor-protection.json) | The federal bankruptcy cap on IRA money and Minnesota's indexed exemption, by period | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -153,7 +153,7 @@ A period covers `from` through `until`, both included. U.S. dollars. `states.jso
 
 | Field | What it is | Source |
 |---|---|---|
-| `cap` | The most that IRA and Roth IRA money from contributions and their earnings is exempt in bankruptcy, per person (a court may raise it in the interests of justice). Money rolled over from employer plans, and SEP and SIMPLE IRAs, don't count toward it | 11 U.S.C. §522(n), adjusted every three years under §104; the Judicial Conference notice in the Federal Register |
+| `cap` | The most IRA and Roth IRA money that is exempt in bankruptcy, per person (a court may raise it in the interests of justice). Not counted toward it: SEP and SIMPLE IRAs, and money rolled over under the tax code sections §522(n) lists (§§402(c), 402(e)(6), 403(a)(4), 403(a)(5), 403(b)(8); for example from a 401(k) or a 403(b)), with its earnings. A governmental 457(b) rollover (§457(e)(16)) is not on that list | 11 U.S.C. §522(n), adjusted every three years under §104; the Judicial Conference notice in the Federal Register |
 | `states.MN` | Minnesota's limit on retirement plans and IRAs. More is exempt to the extent reasonably necessary for support | Minn. Stat. §550.37, subd. 24, indexed July 1 of even years under subd. 4a; Minnesota Department of Commerce notice |
 | `amount`, `from`, `until` | The limit, the first day it applies and the last | — |
 | `source`, `lastVerified` | The notice or table the period comes from, and when it was last checked against it | — |
