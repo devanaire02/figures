@@ -4,6 +4,12 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEARS = json.loads((ROOT / 'limits.json').read_text())['years']
 RATES = {'phase', 'cola', 'floor'}          # decimals, not dollars
 ASCENDING = {'br', 'th', 'B', 'D'}           # bracket starts, Medicare tiers and their surcharges rise
+FEDERAL_RATES = {                            # set in law, the same every year until the law changes
+    'ordinary': [0.10, 0.12, 0.22, 0.24, 0.32, 0.35, 0.37],
+    'qualified': [0, 0.15, 0.20],
+    'niit': 0.038,
+    'reitDeduction': 0.20,
+}
 
 
 def shape(v):
@@ -42,10 +48,18 @@ class Limits(unittest.TestCase):
                         continue                 # not yet published; the page shows a dash
                     self.assertIn(type(x), (int, float))
                     self.assertGreaterEqual(x, 0)
-                    if path.split('.')[-1] in RATES:
+                    if path.split('.')[-1] in RATES or path.startswith('rates.'):
                         self.assertLess(x, 1)
                     else:
                         self.assertLess(x, 1e8)
+
+    def test_federal_rates(self):
+        for y, v in YEARS.items():
+            with self.subTest(year=y):
+                rates = dict(v['rates'])
+                src = rates.pop('src')
+                self.assertEqual(rates, FEDERAL_RATES)
+                self.assertTrue(src.strip() and len(src) < 600 and not re.search('[<>]', src))
 
     def test_order_and_dates(self):
         for y, v in YEARS.items():
