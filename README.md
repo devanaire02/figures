@@ -89,7 +89,7 @@ A page ignores any year whose fields don't match the others, so every year keeps
 | `giving.nonItem`, `giving.floor` | Cash gifts deductible without itemizing, and the share of income itemized gifts must pass | P.L. 119-21 (not indexed) |
 | `rates.ordinary`, `rates.qualified` | Federal ordinary income rates, and the rates on qualified dividends and long-term gains, lowest first (decimals) | IRC §1(j) and §1(h) (the ordinary rates made permanent by P.L. 119-21) |
 | `rates.niit`, `rates.reitDeduction` | Net investment income tax rate, and the deduction on REIT dividends under §199A (decimals) | IRC §1411; IRC §199A (made permanent by P.L. 119-21) |
-| `rates.src` | Where the rates come from | — |
+| `rates.src`, `rates.lastVerified` | Where the rates come from, and when they were last checked against it (YYYY-MM-DD) | — |
 
 Check: `python3 -m unittest tests/test_limits.py`. `python3 tests/test_limits.py` also lists every figure that moved
 more than 10% from the year before, to confirm against its source.
@@ -155,6 +155,7 @@ Each mid-December, for next year (NEXT), re-checking this year (THIS):
    that the sources index or change. Figures set in law and not indexed (`senior`, `giving`, `hsa.catch`) stay the same unless
    the law changed. Set `med.magiYear` to NEXT − 2 and `docs` to the documents used.
    Check that `rates` still matches the Internal Revenue Code. These rates change only by law.
+   After checking, set `rates.lastVerified`.
    From 2029 the senior deduction ends under current law: stop and say so rather than editing it, since the page needs
    a change for that.
 4. `strategy-limits.json`: copy `years[THIS]` as the start of `years[NEXT]`, then set `qsbs.cap` and `qsbs.assets` from the

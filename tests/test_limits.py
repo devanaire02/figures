@@ -1,5 +1,5 @@
 """Checks limits.json (Limits & Levers). python3 -m unittest tests/test_limits.py"""
-import json, pathlib, re, unittest
+import datetime, json, pathlib, re, unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 YEARS = json.loads((ROOT / 'limits.json').read_text())['years']
 RATES = {'phase', 'cola', 'floor'}          # decimals, not dollars
@@ -58,8 +58,11 @@ class Limits(unittest.TestCase):
             with self.subTest(year=y):
                 rates = dict(v['rates'])
                 src = rates.pop('src')
+                checked = rates.pop('lastVerified')
                 self.assertEqual(rates, FEDERAL_RATES)
                 self.assertTrue(src.strip() and len(src) < 600 and not re.search('[<>]', src))
+                self.assertRegex(checked, r'^\d{4}-\d\d-\d\d$')
+                self.assertLessEqual(datetime.date.fromisoformat(checked), datetime.date.today())
 
     def test_order_and_dates(self):
         for y, v in YEARS.items():
