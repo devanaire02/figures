@@ -1,0 +1,21 @@
+{
+  "about": "Creditor protection amounts that change on a set date: the federal bankruptcy cap on IRA contributions and their earnings (rollovers from employer plans do not count toward it), and state indexed exemption limits. Each period applies from \"from\" through \"until\". Amounts in U.S. dollars.",
+  "updated": "2026-12-22",
+  "cap": [
+    {"amount": 1245475, "from": "2013-04-01", "until": "2016-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 78 FR 12089 (Feb. 21, 2013)", "lastVerified": "2026-12-22"},
+    {"amount": 1283025, "from": "2016-04-01", "until": "2019-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 81 FR 8748 (Feb. 22, 2016)", "lastVerified": "2026-12-22"},
+    {"amount": 1362800, "from": "2019-04-01", "until": "2022-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 84 FR 3488 (Feb. 12, 2019)", "lastVerified": "2026-12-22"},
+    {"amount": 1512350, "from": "2022-04-01", "until": "2025-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 87 FR 6625 (Feb. 4, 2022)", "lastVerified": "2026-12-22"},
+    {"amount": 1711975, "from": "2025-04-01", "until": "2028-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 90 FR 8941 (Feb. 4, 2025)", "lastVerified": "2026-12-22"}
+  ],
+  "states": {
+    "MN": [
+      {"amount": 69000, "from": "2012-07-01", "until": "2018-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
+      {"amount": 72000, "from": "2018-07-01", "until": "2020-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
+      {"amount": 75000, "from": "2020-07-01", "until": "2022-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
+      {"amount": 78000, "from": "2022-07-01", "until": "2024-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
+      {"amount": 81000, "from": "2024-07-01", "until": "2026-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
+      {"amount": 84000, "from": "2026-07-01", "until": "2028-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Official Notice, State Register vol. 50, no. 52 (June 29, 2026)", "lastVerified": "2026-12-22"}
+    ]
+  }
+}
