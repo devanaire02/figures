@@ -50,6 +50,15 @@ class Protection(unittest.TestCase):
         now = on(DATA['cap'], '2026-12-22')
         self.assertEqual((now['amount'], now['until']), (1711975, '2028-03-31'))
 
+    def test_known_maine_limits(self):
+        maine = DATA['states']['ME']
+        self.assertEqual(maine[0]['from'], '2017-11-01')
+        self.assertEqual(on(maine, '2021-10-17')['amount'], 1000000)
+        self.assertEqual(on(maine, '2021-10-18')['amount'], 1054550)
+        self.assertEqual(on(maine, '2024-10-23')['amount'], 1054550)
+        now = on(maine, '2026-12-22')
+        self.assertEqual((now['amount'], now['from'], now['until']), (1242600, '2024-10-24', '2027-03-31'))
+
     def test_known_minnesota_limit(self):
         now = on(DATA['states']['MN'], '2026-12-22')
         self.assertEqual((now['amount'], now['from'], now['until']), (84000, '2026-07-01', '2028-06-30'))

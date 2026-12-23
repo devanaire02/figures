@@ -154,7 +154,8 @@ A period covers `from` through `until`, both included. U.S. dollars. `states.jso
 **Never edit a period's `from` date once it's published** without making the same change in the page that reads this file. The
 page matches periods to its built-in copy by `from`, so a changed date looks like a new period that overlaps the old one, and
 the page then ignores the whole file. `amount`, `until` and `source` can be corrected; set a later `lastVerified`, or the page
-keeps what it has.
+keeps what it has. Only the last period's `until` can change on its own. Correct an earlier one together with the next period,
+which has to start the day after, so its `from` and the page change too.
 
 | Field | What it is | Source |
 |---|---|---|
