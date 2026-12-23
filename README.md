@@ -11,7 +11,7 @@ their own built-in copy and fall back to it if a pull is blocked.
 | [`strategy-limits.json`](https://devanaire02.github.io/figures/strategy-limits.json) | Limits behind tax strategies: qualified small business stock caps, Opportunity Zone step-ups, by year | The same December pull request |
 | [`business.json`](https://devanaire02.github.io/figures/business.json) | Business-owner figures: the 20% pass-through deduction, NIIT and Additional Medicare thresholds, Illinois entity rates, small-employer SIMPLE IRA limits, SALT cap, top state rates, by year | The same December pull request |
 | [`state-income.json`](https://devanaire02.github.io/figures/state-income.json) | State income tax brackets on retirement income for California and New York (Illinois taxes none), by year | The same December pull request |
-| [`creditor-protection.json`](https://devanaire02.github.io/figures/creditor-protection.json) | The federal bankruptcy cap on IRA money and Minnesota's indexed exemption, by period | The same December pull request |
+| [`creditor-protection.json`](https://devanaire02.github.io/figures/creditor-protection.json) | The federal bankruptcy cap on IRA money, and Maine's and Minnesota's indexed exemptions, by period | The same December pull request |
 | [`states.json`](https://devanaire02.github.io/figures/states.json) | Estate, inheritance and income tax for every state and D.C. | A monthly check and a quarterly review |
 | `state-checks.json` | What the last monthly check found | The monthly check |
 
@@ -151,9 +151,15 @@ rates as decimals. A page ignores any year whose fields don't match the built-in
 Amounts that change on a set date rather than each tax year, so each list holds periods, oldest first, with no gap.
 A period covers `from` through `until`, both included. U.S. dollars. `states.json` is separate and unchanged.
 
+**Never edit a period's `from` date once it's published** without making the same change in the page that reads this file. The
+page matches periods to its built-in copy by `from`, so a changed date looks like a new period that overlaps the old one, and
+the page then ignores the whole file. `amount`, `until` and `source` can be corrected; set a later `lastVerified`, or the page
+keeps what it has.
+
 | Field | What it is | Source |
 |---|---|---|
 | `cap` | The most IRA and Roth IRA money that is exempt in bankruptcy, per person (a court may raise it in the interests of justice). Not counted toward it: SEP and SIMPLE IRAs, and money rolled over under the tax code sections §522(n) lists (§§402(c), 402(e)(6), 403(a)(4), 403(a)(5), 403(b)(8); for example from a 401(k) or a 403(b)), with its earnings. A governmental 457(b) rollover (§457(e)(16)) is not on that list | 11 U.S.C. §522(n), adjusted every three years under §104; the Judicial Conference notice in the Federal Register |
+| `states.ME` | Maine's limit on retirement funds, IRAs included, as a total. Whether more is exempt isn't settled | 14 M.R.S. §4422(13-A), adjusted every three years under the last paragraph of §4422; Maine Supreme Judicial Court administrative order |
 | `states.MN` | Minnesota's limit on retirement plans and IRAs. More is exempt to the extent reasonably necessary for support | Minn. Stat. §550.37, subd. 24, indexed July 1 of even years under subd. 4a; Minnesota Department of Commerce notice |
 | `amount`, `from`, `until` | The limit, the first day it applies and the last | — |
 | `source`, `lastVerified` | The notice or table the period comes from, and when it was last checked against it | — |
@@ -197,19 +203,26 @@ Each mid-December, for next year (NEXT), re-checking this year (THIS):
    - `NY.pensionExclusion`, `NY.exclusionAge`: set in law; change only if the law changed.
    Set `source` and `lastVerified` for the new year, and run `tests/test_state_income.py`.
 
-7. `creditor-protection.json`: confirm the cap in force and each state's indexed limit. The cap next changes April 1, 2028;
-   Minnesota's, July 1, 2028.
+7. `creditor-protection.json`: confirm the cap in force and each state's indexed limit. Maine's next changes April 1, 2027;
+   the cap, April 1, 2028; Minnesota's, July 1, 2028.
    - `cap`: the Judicial Conference publishes the new amount in the Federal Register about February 2028
      (federalregister.gov). Read any correction notice too.
+   - `states.ME`: the Supreme Judicial Court publishes the new amounts in an administrative order
+     (courts.maine.gov/adminorders); use the "Retirement funds" line, subsection 13-A. The statute
+     (legislature.maine.gov/statutes/14/title14sec4422.html) still prints the 2021 amount, so don't take the figure from
+     there. The next adjustment is due April 1, 2027. The last one, JB-24-02, was due April 1, 2024 but came out on
+     October 24, 2024 and took effect that day. If the next is late too, use the effective date in the order as the new
+     `from`, move the current period's `until` to the day before it, and give that period a new `lastVerified` too.
    - `states.MN`: the Department of Commerce publishes by April 30, 2028
      (mn.gov/commerce/money/depository/interest-rates/dollar-amounts). The 2026 notice was first published with wrong
      amounts and then corrected, so use the latest version.
-   - Both new amounts come out in spring 2028, between December runs, and the December 2027 run can only confirm the
-     current ones. Add them when they're published rather than waiting for December 2028.
+   - All three come out between December runs. Add each when it's published rather than waiting: Maine's from early 2027
+     (look again each month until it's out), the cap and Minnesota's in spring 2028. The December 2027 run can only confirm
+     the current cap and Minnesota limit.
    Add each new period at the end of its list and keep past ones. Set `lastVerified` for the period in force and `updated`
    at the top, and run `tests/test_protection.py`.
 
-Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov, ftb.ca.gov, tax.ny.gov, federalregister.gov, mn.gov), reading PDFs as text. If a figure isn't published yet,
+Use primary sources only (irs.gov, cms.gov, ssa.gov, ilga.gov, ftb.ca.gov, tax.ny.gov, federalregister.gov, mn.gov, courts.maine.gov, legislature.maine.gov), reading PDFs as text. If a figure isn't published yet,
 use `null` in `limits.json` (the page shows a dash) and say so in the pull request; in `figures.json` and
 `trust-and-giving.json` a missing figure means waiting and running the task again later. Run every check, list each
 change over 10% with its reason, and open one pull request. Nothing is published until it's merged.
@@ -261,7 +274,7 @@ python3 -m unittest tests/test_giving.py    # the trust brackets and charity lim
 python3 -m unittest tests/test_limits.py    # the Limits & Levers figures
 python3 -m unittest tests/test_strategy.py  # the strategy limits
 python3 -m unittest tests/test_state_income.py  # the California and New York brackets
-python3 -m unittest tests/test_protection.py  # the bankruptcy cap and Minnesota's limit
+python3 -m unittest tests/test_protection.py  # the bankruptcy cap and the state limits
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
 ```

@@ -1,5 +1,5 @@
 {
-  "about": "Creditor protection amounts that change on a set date: the federal bankruptcy cap on IRA and Roth IRA money (rollovers under the tax code sections that 11 U.S.C. §522(n) lists, such as from a 401(k) or a 403(b), and their earnings do not count toward it; a governmental 457(b) rollover is not on that list), and state indexed exemption limits. Each period applies from \"from\" through \"until\". Amounts in U.S. dollars.",
+  "about": "Creditor protection amounts that change on a set date: the federal bankruptcy cap on IRA and Roth IRA money (rollovers under the tax code sections that 11 U.S.C. §522(n) lists, such as from a 401(k) or a 403(b), and their earnings do not count toward it, and neither do SEP and SIMPLE IRAs; a governmental 457(b) rollover is not on that list), and state indexed exemption limits. Each period applies from \"from\" through \"until\". Amounts in U.S. dollars.",
   "updated": "2026-12-22",
   "cap": [
     {"amount": 1245475, "from": "2013-04-01", "until": "2016-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 78 FR 12089 (Feb. 21, 2013)", "lastVerified": "2026-12-22"},
@@ -9,6 +9,11 @@
     {"amount": 1711975, "from": "2025-04-01", "until": "2028-03-31", "source": "11 U.S.C. §522(n) as adjusted under §104; Judicial Conference of the U.S. notice, 90 FR 8941 (Feb. 4, 2025)", "lastVerified": "2026-12-22"}
   ],
   "states": {
+    "ME": [
+      {"amount": 1000000, "from": "2017-11-01", "until": "2021-10-17", "source": "14 M.R.S. §4422(13-A), as enacted by PL 2017, c. 177, §4 (general effective date November 1, 2017)", "lastVerified": "2026-12-22"},
+      {"amount": 1054550, "from": "2021-10-18", "until": "2024-10-23", "source": "14 M.R.S. §4422(13-A), as amended by PL 2021, c. 382, §2 (general effective date October 18, 2021)", "lastVerified": "2026-12-22"},
+      {"amount": 1242600, "from": "2024-10-24", "until": "2027-03-31", "source": "14 M.R.S. §4422(13-A), adjusted every three years under the last paragraph of §4422; Maine Supreme Judicial Court, Administrative Order JB-24-02 (effective Oct. 24, 2024)", "lastVerified": "2026-12-22"}
+    ],
     "MN": [
       {"amount": 69000, "from": "2012-07-01", "until": "2018-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
       {"amount": 72000, "from": "2018-07-01", "until": "2020-06-30", "source": "Minn. Stat. §550.37, subd. 24, indexed under subd. 4a; Minnesota Commerce Department, Historic Adjustments table (June 25, 2026)", "lastVerified": "2026-12-22"},
