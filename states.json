@@ -103,7 +103,7 @@
      "t": "CT DRS, Form CT-706/709 Line Instructions (Rev. 06/26)",
      "u": "https://portal.ct.gov/-/media/drs/forms/2026/gifttax/ct-706-709-line-instructions_0626.pdf"
     },
-    "checked": "2026-12-17"
+    "checked": "2026-12-24"
    },
    "income": {
     "top": 6.99,
@@ -185,7 +185,7 @@
      "t": "DC OTR, 2026 D-76 Instructions and Computation Worksheets (Rev. 10/2025)",
      "u": "https://otr.cfo.dc.gov/sites/default/files/dc/sites/otr/publication/attachments/2026_D-76_v1.0_final.pdf"
     },
-    "checked": "2026-12-17"
+    "checked": "2026-12-24"
    },
    "income": {
     "top": 10.75,
@@ -1222,7 +1222,7 @@
      "t": "NY Tax Department: Estate tax (exclusion table)",
      "u": "https://www.tax.ny.gov/pit/estate/etidx.htm"
     },
-    "checked": "2026-12-17"
+    "checked": "2026-12-24"
    },
    "income": {
     "top": 10.9,
@@ -1714,7 +1714,7 @@
      "t": "WA DOR: Estate tax tables",
      "u": "https://dor.wa.gov/taxes-rates/other-taxes/estate-tax-tables"
     },
-    "checked": "2026-12-17"
+    "checked": "2026-12-24"
    },
    "income": {
     "top": 0,
