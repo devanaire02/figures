@@ -260,6 +260,9 @@ can't be read, nothing changes and the review says so. It also runs when `figure
 **Each quarter** (January, April, July and October) the same job opens one issue, "State tax review," with what's
 waiting for a decision, what updated on its own, and what to check for every other state.
 
+In those four months the job also runs `pipeline/protection.py` and adds a "Creditor protection" section to the same
+issue (see below). It only reports. If it breaks or takes too long, the issue says it didn't run, and nothing else changes.
+
 ### Doing the quarterly review
 
 1. Open the review issue and check each item against the state's own site. Start with "To decide."
@@ -267,6 +270,30 @@ waiting for a decision, what updated on its own, and what to check for every oth
 3. Update `states.json`. Set `checked` to today for each entry that was fully checked, changed or not, and `updated` at the top.
    A new kind of calculation (a different `method`, or a state adding or dropping a tax) also needs a change to the pages that use it.
 4. Run the checks below, push, and close the issue with a line on what changed.
+
+### Creditor protection
+
+The section is for [What Stays Protected](https://devanaire02.github.io/what-stays-protected/), a page that quotes each
+state's law on whether creditors can reach an IRA. Its records are in its own project (`research/records`), not here.
+
+The section starts with how many of the 51 places were compared with every quote found. Every other place is listed once,
+under words to read again or by hand.
+
+| In the issue | What to do |
+|---|---|
+| Figures | A limit in `creditor-protection.json` ends within 100 days or has ended. Add the next period (step 7 of the December update) |
+| Words to read again | Quotes that weren't found as written. Read the statute, correct the record and its read date in the website's project, and republish |
+| Cases to look up | Check where each case stands. The list is `CASES` in `pipeline/protection.py`; once one is decided, update the website and take it off |
+| By hand | Open each page and compare it with the words quoted for that state on the website. The reason is given: a refusal, a PDF, a certificate that can't be checked, a page drawn by script, a "prove you're human" page, a link that never changes, or time running out. Never try to get round a block |
+
+What goes by hand without being compared:
+
+- A link to an act as passed (`ACTS` in `pipeline/protection.py`), which never changes.
+- A link with a past year in it, such as `crs2026-title-13.htm`. When a new edition is out, point the website's record at it.
+
+The check reads the published `data/states.js`, so a correction shows once the website is republished. Where a state's
+quotes come from more than one page, the extra addresses are in `MORE` in `pipeline/protection.py`, by state; add a
+state's second page there. To try it on a local copy: `python3 pipeline/protection.py --states FILE`.
 
 ## Checks
 
@@ -277,5 +304,7 @@ python3 -m unittest tests/test_strategy.py  # the strategy limits
 python3 -m unittest tests/test_state_income.py  # the California and New York brackets
 python3 -m unittest tests/test_protection.py  # the bankruptcy cap and the state limits
 python3 -m unittest tests/test_states.py    # the reader, the rules and the published file
+python3 -m unittest tests/test_protection_check.py  # the creditor protection check, on made-up pages
 python3 pipeline/states.py --dry            # reads the four live pages, saves nothing
+python3 pipeline/protection.py              # reads the website and each state's page, changes nothing
 ```

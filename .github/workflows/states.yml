@@ -46,6 +46,31 @@ jobs:
           git diff --cached --quiet || git commit -m "State figures checked $(date -u +%Y-%m-%d)"
           git pull --rebase origin main
           git push
+      # Added to the same review. Whatever happens here, the tax figures are already saved and the review still opens.
+      - name: Creditor protection
+        continue-on-error: true
+        timeout-minutes: 7
+        env:
+          EVENT: ${{ github.event_name }}
+          WANT: ${{ inputs.review }}
+        run: |
+          case "$EVENT:$WANT:$(date -u +%m)" in
+            workflow_dispatch:preview:*|workflow_dispatch:open:*|schedule:*:01|schedule:*:04|schedule:*:07|schedule:*:10) ;;
+            *) echo "No review due."; exit ;;
+          esac
+          cp "$RUNNER_TEMP/review.md" "$RUNNER_TEMP/review.tax.md"
+          if ! { timeout 60 python -W ignore -m unittest tests/test_protection_check.py \
+              && timeout 290 python pipeline/protection.py --into "$RUNNER_TEMP/review.md"; }; then
+            python - "$RUNNER_TEMP/review.tax.md" "$RUNNER_TEMP/review.md" <<'PY'
+          import os, pathlib, sys
+          tax, review = map(pathlib.Path, sys.argv[1:])
+          head, mark, tail = tax.read_text().partition('## To finish')
+          note = '## Creditor protection\n\nThe creditor protection check didn’t run this time. The log of this run says why.\n\n'
+          new = review.with_name(review.name + '.new')
+          new.write_text(head + note + mark + tail)
+          os.replace(new, review)
+          PY
+          fi
       - name: Quarterly review
         env:
           EVENT: ${{ github.event_name }}
